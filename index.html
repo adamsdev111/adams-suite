@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Adams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0D0D0D;
+            --bg-secondary: #1A1A1A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #888888;
+            --accent: #C9A962;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 40px;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(13,13,13,0.9), transparent);
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 0.85em;
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            animation: bob 2s ease-in-out infinite;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards, bob 2s ease-in-out 1.6s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--text-secondary);
+        }
+
+        /* Sections */
+        .section {
+            padding: 120px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* Journey Section */
+        .journey {
+            padding: 150px 20px;
+        }
+
+        .journey-item {
+            max-width: 700px;
+            margin: 0 auto 100px;
+            text-align: center;
+        }
+
+        .journey-item h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 30px;
+        }
+
+        .journey-item p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .journey-line {
+            width: 1px;
+            height: 100px;
+            background: var(--text-secondary);
+            margin: 0 auto;
+            opacity: 0.3;
+        }
+
+        /* Tools Section */
+        .tools {
+            padding: 150px 20px;
+            background: var(--bg-secondary);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .tool-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .tool-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .tool-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .tool-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin: 0;
+            text-align: center;
+        }
+
+        .tool-card .status {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 5px 15px;
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 20px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer nav {
+            position: static;
+            background: none;
+            justify-content: center;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bob {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px;
+                gap: 20px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .section {
+                padding: 80px 20px;
+            }
+
+            .journey {
+                padding: 80px 20px;
+            }
+
+            .journey-item {
+                margin-bottom: 60px;
+            }
+
+            .journey-line {
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#tools">Tools</a>
+    </nav>
+
+    <section class="hero">
+        <h1>
+            Carlos
+            <span>Adams</span>
+        </h1>
+        <p class="hero-subtitle">Entrepreneur · Creator · Builder</p>
+        <a href="#about" class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </a>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title fade-in">About</h2>
+        <p class="fade-in">Empresario y creador de contenido. CEO activo de proyectos que combinan educación, tecnología e inversión. Basado en Dubai, construyendo el futuro desde el Golfo.</p>
+        <p class="fade-in">Mi filosofía: ejecutar con precisión, construir sistemas que escalen, y ayudar a otros a hacer lo mismo. No teoría — resultados.</p>
+    </section>
+
+    <section id="journey" class="journey">
+        <div class="journey-item fade-in">
+            <h3>Start</h3>
+            <p>Empecé creando contenido y construyendo audiencia. Aprendí que la autoridad se construye con consistencia y valor real, no con promesas vacías.</p>
+        </div>
+        
+        <div class="journey-line fade-in"></div>
+        
+        <div class="journey-item fade-in">
+            <h3>Middle</h3>
+            <p>Lancé consultorías, productos digitales y empresas. Cada proyecto me enseñó que los sistemas superan al talento individual. Automatizar, delegar, escalar.</p>
+        </div>
+        
+        <div class="journey-line fade-in"></div>
+        
+        <div class="journey-item fade-in">
+            <h3>Now</h3>
+            <p>Dubai. Levantando capital. Construyendo infraestructura para los próximos 10 años. La misión: crear empresas que generen impacto y libertad.</p>
+        </div>
+    </section>
+
+    <section id="tools" class="tools">
+        <h2 class="section-title fade-in">Tools</h2>
+        <p class="fade-in" style="max-width: 600px; margin: 0 auto;">Suite de herramientas que uso y he construido para optimizar mi trabajo diario.</p>
+        
+        <div class="tools-grid">
+            <a href="https://teleprompter-adams.up.railway.app" target="_blank" class="tool-card fade-in">
+                <h4>Teleprompter</h4>
+                <p>Slides y texto para grabar videos de forma profesional sin perder el hilo.</p>
+                <span class="status">● Live</span>
+            </a>
+            
+            <a href="https://transcriber-adams.up.railway.app" target="_blank" class="tool-card fade-in">
+                <h4>Video Transcriber</h4>
+                <p>Transcripción automática de videos con IA. Sube, procesa, exporta.</p>
+                <span class="status">● Live</span>
+            </a>
+            
+            <div class="tool-card fade-in" style="opacity: 0.5; cursor: default;">
+                <h4>RAG Consultor</h4>
+                <p>Base de conocimiento personal con búsqueda semántica inteligente.</p>
+                <span class="status" style="background: rgba(255,193,7,0.2); color: #FFC107;">Coming Soon</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#journey">Journey</a>
+            <a href="#tools">Tools</a>
+        </nav>
+        <p>© 2026 Carlos Adams. Dubai, UAE.</p>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
